@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+.secrets/
+credentials*.json
+secrets*.json
+
+# Local tooling state
+.playwright/
+test-results/
+playwright-report/
