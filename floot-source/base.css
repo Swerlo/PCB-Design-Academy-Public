@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+:root {
+  --z-overlay: 400; --z-spotlight: 1000; --z-critical: 2000;
+  --spacing-1:.25rem; --spacing-2:.5rem; --spacing-3:.75rem; --spacing-4:1rem; --spacing-6:1.5rem; --spacing-8:2rem; --spacing-12:3rem; --spacing-16:4rem; --spacing-20:5rem;
+  /* Default PCB workbench: graphite substrate, solder-mask green, copper accents */
+  --background:#0b1518; --foreground:#e5eee9;
+  --surface:#122126; --surface-foreground:#e5eee9;
+  --sidebar:#071014; --sidebar-foreground:#e5eee9;
+  --card:#14262b; --card-foreground:#e5eee9;
+  --popup:#1b3036; --popup-foreground:#e5eee9;
+  --primary:#62bd91; --primary-foreground:#092017;
+  --secondary:#203a3d; --secondary-foreground:#c8e5d5;
+  --accent:#d9a15b; --accent-foreground:#24180a;
+  --muted:#203238; --muted-foreground:#9aada9;
+  --success:#62bd91; --success-foreground:#092017;
+  --error:#ef7773; --error-foreground:#2a0908;
+  --warning:#e0ad61; --warning-foreground:#261a09;
+  --info:#7bb7c8; --info-foreground:#071a20; --info-hover:#9acbd8; --info-active:#b5dce5;
+  --border:#2b4549;
+  --font-family-base:'IBM Plex Sans',sans-serif; --font-family-display:'IBM Plex Sans',sans-serif;
+  --font-family-monospace:'IBM Plex Mono',monospace; --font-family-cursive:cursive;
+  --shadow:0 1px 3px rgba(0,0,0,.25); --shadow-md:0 8px 24px rgba(0,0,0,.28); --shadow-lg:0 18px 44px rgba(0,0,0,.35); --shadow-focus:0 0 0 3px rgba(98,189,145,.24);
+  --radius-sm:.35rem; --radius:.6rem; --radius-md:.85rem; --radius-lg:1.1rem; --radius-full:9999px;
+  --animation-duration-fast:150ms; --animation-duration-normal:250ms; --animation-duration-slow:350ms;
+  --chart-color-1:#62bd91; --chart-color-2:#7bb7c8; --chart-color-3:#d9a15b; --chart-color-4:#9bc66e; --chart-color-5:#a68ac7;
+}
+.dark {
+  --background:#080f12; --foreground:#e5eee9; --surface:#101d22; --surface-foreground:#e5eee9;
+  --sidebar:#050b0e; --sidebar-foreground:#e5eee9; --card:#122126; --card-foreground:#e5eee9;
+  --popup:#1a2d33; --popup-foreground:#e5eee9; --primary:#75cba0; --primary-foreground:#071a11;
+  --secondary:#1e363b; --secondary-foreground:#d5e9df; --accent:#e0a85e; --accent-foreground:#24180a;
+  --muted:#1c2d32; --muted-foreground:#a5b7b2; --success:#75cba0; --success-foreground:#071a11;
+  --error:#f0807b; --error-foreground:#260908; --warning:#e0ad61; --warning-foreground:#261a09;
+  --info:#86c3d2; --info-foreground:#071a20; --info-hover:#a3d4df; --info-active:#c1e4eb; --border:#2a4146;
+  --shadow:0 1px 3px rgba(0,0,0,.3); --shadow-md:0 8px 24px rgba(0,0,0,.3); --shadow-lg:0 18px 44px rgba(0,0,0,.4); --shadow-focus:0 0 0 3px rgba(117,203,160,.25);
+}
