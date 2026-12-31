@@ -137,6 +137,8 @@ test("all 18 lessons open with matching technical references and visual guidance
     await expect(lesson.getByText("Bu çalışmanın sonunda elinde ne olmalı?", { exact: true })).toBeVisible();
     await lesson.getByText("Gerçek tasarımda nasıl kullanılır?").click();
     await expect(lesson.locator("details").first()).toHaveAttribute("open", "");
+    await lesson.getByText("Kendimi nasıl kontrol ederim?").click();
+    await expect(lesson.locator("details").filter({ hasText: "Kendimi nasıl kontrol ederim?" })).toHaveAttribute("open", "");
     await expect.poll(
       () => lesson.locator("img").evaluate((img) => img.complete && img.naturalWidth > 0),
       { timeout: 20000 }
