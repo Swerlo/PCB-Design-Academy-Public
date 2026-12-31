@@ -1,0 +1,5 @@
+net,from_ref,from_pin,to_ref,to_pin,meaning,verification
++5V,J1,1,SW1,1,regulated 5 V input to momentary switch,Confirm actual symbol and connector pin numbering
+LED_SW,SW1,2,R1,1,switched LED supply,Confirm switch symbol-to-footprint pad mapping
+LED_A,R1,2,D1,A,resistor output to LED anode,Confirm LED symbol pin number and footprint polarity
+GND,D1,K,J1,2,LED cathode return to supply ground,Confirm LED cathode and connector pin numbering

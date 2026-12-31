@@ -6,6 +6,10 @@ Bu klasör, ilk laboratuvarı ölçülebilir ve izlenebilir bir çalışmaya dö
 5 V nominal beslemeden, seri dirençle sınırlanmış yaklaşık 5 mA LED akımı elde etmek; buton girişini ayrı bir lojik arayüz olarak tasarlamak; seçilen parçaların pinout ve footprint'lerini datasheet ile doğrulamak.
 
 ## Dosyalar
+- `beginner-setup.md`: KiCad kurulumu, ilk proje ve arayüzde kaybolmadan ilerleme.
+- `logical-netlist.csv`: devrenin net/pin bağlantı niyeti; gerçek sembol/footprint pin numaraları atanacak parçayla doğrulanmalı.
+- `bom-template.csv`: üretici parça numarası seçimi için doldurulabilir BOM.
+- `first-power-on-test.md`: ilk enerjilendirme öncesi güvenlik ve test adımları.
 - `design-inputs.csv`: başlangıç varsayımları ve doğrulanması gerekenler.
 - `led-resistor-calculation.csv`: örnek direnç hesabı ve tolerans köşe durumları.
 - `acceptance-criteria.md`: tasarım gözden geçirme kapıları ve kanıt listesi.
@@ -23,4 +27,6 @@ R=(Vs−Vf)/If=(5−2)/0.005=600 Ω. E24 serisinden 620 Ω seçilirse nominal ak
 Bu hesap, gerçek LED'in Vf dağılımı, besleme toleransı, direnç toleransı ve sıcaklık etkileriyle yeniden yapılmadan tasarım onayı değildir.
 
 ## Kapsam sınırı
+Bu klasördeki netlist ve test dokümanları tasarım girdisidir; henüz KiCad'de açılıp ERC/DRC ile doğrulanmış dolu şematik/PCB dosyası veya fiziksel test raporu değildir. Gerber ve üretime hazır kart iddiası yoktur.
+
 Bu klasörde henüz doğrulanmış bir KiCad şematiği veya PCB layout yoktur. Boş proje iskeletini kullanıp tasarımı kendin oluştur; bu çalışma föyünü gerçek tasarım kanıtı yerine koyma.
