@@ -84,7 +84,7 @@ test("service worker registers and pre-caches the production app bundles", async
   await expect.poll(() => page.evaluate(async () => {
     const registration = await navigator.serviceWorker?.getRegistration();
     if (!registration?.active) return false;
-    const cache = await caches.open("pcb-academy-v3");
+    const cache = await caches.open("pcb-academy-v4");
     const keys = await cache.keys();
     return keys.some((request) => new URL(request.url).pathname.includes("/assets/"));
   })).toBe(true);
