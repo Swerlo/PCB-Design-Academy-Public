@@ -1,6 +1,6 @@
 # Proje Durum ve Kalan İşler
 
-**Durum tarihi:** 2026-12-29
+**Durum tarihi:** 2026-12-31
 
 ## Tamamlanan dokümantasyon
 
@@ -26,6 +26,12 @@
 - [ ] CAM/DFM onayı
 - [ ] Fiziksel prototip üretimi
 - [ ] Elektriksel, termal, EMC, RF ve RS-485 test sonuçları
+
+## Son mühendislik incelemesinde eklenen kritik kontroller
+
+- TPS54202 endüktör ön seçimi 10/12 µH eski notlarıyla tutarsızdı; 15 µH nominal, ±20% tolerans varsayımıyla geçici olarak hizalandı.
+- 2 A çıkışta hesaplanan endüktör tepe akımı ile TPS54202'nin 2.5 A minimum high-side current limit değeri arasındaki marj dar; 2 A sürekli kart hedefi olarak onaylanmadı. Proje 1 A hedefinde kalıyor.
+- Çıkış kapasitansında yük-adımı hesabı tek başına yeterli değil. TI kontrol döngüsü geçiş frekansı bağıntısı, 3.3 V için yaklaşık 29.9 µF efektif alt sınır veriyor; 33 µF hedefi ve gerçek MPN bias eğrisi doğrulaması eklendi.
 
 ## Açık mühendislik kararları
 
