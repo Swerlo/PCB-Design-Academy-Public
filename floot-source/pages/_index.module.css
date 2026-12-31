@@ -163,3 +163,14 @@
 .readerObjectives details{margin-top:14px;border-top:1px solid var(--border);padding-top:11px}
 .readerObjectives summary{font-size:12px;font-weight:650;cursor:pointer;color:var(--foreground)}
 .readerObjectives details p{font-size:13px;line-height:1.8;color:var(--muted-foreground);margin:10px 0 0}
+
+/* Detailed engineering laboratory workbooks */
+.labMeta{display:block;margin-top:6px;color:#86b99f;font:9px var(--font-family-monospace);letter-spacing:.04em;line-height:1.5}
+.labSection{margin:18px 0;padding:15px 16px;border:1px solid var(--border);border-radius:9px;background:color-mix(in srgb,var(--card) 88%,#183b32 12%)}
+.labSection h3{margin:0 0 9px!important;font-size:12px!important;letter-spacing:.04em}
+.labSection ul,.labSection ol{margin:0;padding-left:21px}
+.labSection li{margin:7px 0!important;line-height:1.75!important}
+.labSection li::marker{color:#7bc99d}
+.labSection p{margin:0}
+.labDetail>p{line-height:1.8}
+@media(max-width:760px){.labSection{padding:13px 12px;margin:14px 0}.labSection li{font-size:12px!important}.labMeta{font-size:8px}}
