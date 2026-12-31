@@ -133,13 +133,17 @@ test("all 18 lessons open with matching technical references and visual guidance
     await expect(lesson.getByRole("heading", { name: "Şimdi sen dene" })).toBeVisible();
     await expect(lesson.locator("img[alt]").first()).toHaveAttribute("alt", /.+/);
     await expect(lesson.locator("figure a[href*='commons.wikimedia.org']").first()).toHaveAttribute("href", /File:/);
+    await expect(lesson.getByRole("heading", { name: "Bu dersin sonunda ne yapabileceksin?" })).toBeVisible();
     await expect(lesson.getByText("Bu çalışmanın sonunda elinde ne olmalı?", { exact: true })).toBeVisible();
+    await lesson.getByText("Gerçek tasarımda nasıl kullanılır?").click();
+    await expect(lesson.locator("details").first()).toHaveAttribute("open", "");
     await expect.poll(
       () => lesson.locator("img").evaluate((img) => img.complete && img.naturalWidth > 0),
       { timeout: 20000 }
     ).toBe(true);
-    await lesson.locator("details").nth(1).locator("summary").click();
-    await expect(lesson.locator("details").nth(1)).toContainText(new RegExp(sourceChecks[titles.indexOf(title)], "i"));
+    const sourceDetails = lesson.locator("details").filter({ hasText: "İleri teknik kaynak" });
+    await sourceDetails.locator("summary").click();
+    await expect(sourceDetails).toContainText(new RegExp(sourceChecks[titles.indexOf(title)], "i"));
     await page.getByRole("button", { name: "← Tüm dersler" }).click();
   }
 });
