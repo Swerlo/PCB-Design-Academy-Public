@@ -54,13 +54,13 @@ L_{MIN,500kHz}=\frac{3.3(16-3.3)}{16\times0.30\times2\times500000}=8.66\,\mu H
 L_{MIN,390kHz}=\frac{3.3(16-3.3)}{16\times0.30\times2\times390000}=11.1\,\mu H
 \]
 
-**Ön seçim:** 12 µH. Bu değer 390 kHz alt sınır varsayımıyla hesaplanan 11.1 µH gereksinimin üzerindedir. 500 kHz nominal çalışma hesabı 8.66 µH verir. Parça seçerken Isat, sıcaklıkta Irms, DCR, çekirdek kaybı, boyut ve üretici sıcaklık eğrileri kontrol edilmelidir. Daha yüksek endüktansın yük adımı cevabı ve regülatör kararlılığı üzerindeki etkisi de prototipte doğrulanmalıdır. Isat değeri sadece 2 A'ya eşit seçilmemeli; tepe akımı ve tolerans/ısınma payı içermelidir. Kesin parça numarası henüz kilitlenmemiştir.
+**Ön seçim güncellemesi: 15 µH nominal.** 390 kHz alt sınırında hesaplanan minimum 11.1 µH'dir. ±20% toleranslı 15 µH parçanın minimum değeri 12 µH olur ve bu hesap sınırını karşılar. TI Denklem 10 ile 15 µH nominalde tepe akımı yaklaşık 2.28 A; endüktansın −20% alt sınırında yaklaşık 2.35 A bulunur. TPS54202 yüksek taraf akım limitinin veri sayfası minimumu 2.5 A olduğundan 2 A çıkış varsayımında kalan yaklaşık 0.15 A fark dardır. Bu nedenle 2 A, bu kart için doğrulanmış sürekli çalışma hedefi değildir; proje hedefi 1 A olarak kalır ve 2 A köşe koşulu ayrıca analiz/test edilmeden garanti edilmez. Isat, Irms, DCR, çekirdek kaybı ve sıcaklık eğrileri exact MPN üzerinden kontrol edilmelidir. Daha yüksek endüktansın geçici cevap ve kararlılık etkisi de prototipte doğrulanacaktır.
 
 ## 4. Kapasitör ön seçimi
 
 - **Giriş:** VIN-GND yakınında en az 10 µF seramik; yüksek frekans bypass için 100 nF opsiyonel. Gerilim sınıfı, maksimum sürekli giriş ve tanımlanmış transient/clamp seviyesiyle uyumlu olmalıdır. İlk prototip BOM'unda 35 V sınıfı seramik yalnızca geçici adaydır.
 - **BOOT-SW:** 100 nF seramik, IC pinlerine çok yakın.
-- **Çıkış:** 2 × 22 µF, 10 V, X7R seramik ön seçimi. DC bias altında efektif toplam kapasite üretici eğrilerinden kontrol edilmelidir.
+- **Çıkış:** 2 × 22 µF, 10 V, X7R seramik yalnızca geçici adaydır. Kesin MPN seçilmeden önce 3.3 V DC bias, tolerans, sıcaklık ve yaşlanma sonrasında kalan efektif kapasite doğrulanmalıdır.
 - **RF modül yakınında:** Modül güç pinine yakın 10 µF + 100 nF yerel bypass başlangıç önerisi; Espressif referans tasarımı ve layout notlarıyla doğrulanmalıdır.
 
 Yük adımı örneği: ΔI=0.35 A, izin verilen geçici düşüm ΔV=0.10 V. Nominal 500 kHz için COUT,MIN=14 µF; muhafazakâr 390 kHz kontrolünde COUT,MIN=17.95 µF.
@@ -71,7 +71,7 @@ C_{OUT,MIN,500kHz}=\frac{2\Delta I}{f_{SW}\Delta V}=14\,\mu F
 C_{OUT,MIN,390kHz}=\frac{2\times0.35}{390000\times0.10}=17.95\,\mu F
 \]
 
-Bu yaklaşık hesap, kontrol döngüsü, ESR/ESL, DC bias ve PCB parasitiklerini tek başına kapsamaz. Seçilen kapasitörlerin gerçek bias altındaki efektif kapasitesi 18 µF üzerinde olmalı ve osiloskopla yük adımı testi yapılmalıdır.
+Bu yaklaşık hesap, kontrol döngüsü, ESR/ESL, DC bias ve PCB parasitiklerini tek başına kapsamaz. Ayrıca TI Denklem 14'e göre kontrol döngüsü geçiş frekansı için yaklaşık fO = 3.95/(VOUT × COUT) bağıntısı kullanılır. VOUT=3.3 V için fO'nun 40 kHz altında kalması adına efektif COUT en az 29.9 µF olmalıdır. Bu nedenle 18 µF yük-adımı hesabını karşılamak yeterli değildir: tasarım hedefi, 3.3 V DC bias, tolerans, sıcaklık ve yaşlanma sonrasında en az 33 µF efektif kapasitedir. 2 × 22 µF / 10 V adayının bu koşulu sağladığı henüz kanıtlanmamıştır; exact MPN ve üretici DC-bias eğrisi olmadan BOM dondurulamaz. Osiloskopla yük adımı ve kararlılık testi ayrıca yapılmalıdır.
 
 ## 5. Yük bütçesi ve güç marjı
 
@@ -115,6 +115,7 @@ TPS54202'nin çalışma VIN üst sınırı 28 V'tur; bu değer transient dayanı
 3. RF modülü Wi-Fi TX durumuna geçirilerek rail droop/ripple osiloskopla izlenir.
 4. 0.1 A → 0.5 A ve uygun daha yüksek yük adımları uygulanır.
 5. Regülatör, endüktör ve çevre PCB sıcaklıkları kararlı termal koşulda kaydedilir.
+6. 2 A köşe koşulu için endüktör tepe akımı ile TPS54202 yüksek taraf minimum akım limitinin marjı ayrıca doğrulanır; bu marj kapanmadan 2 A sürekli çıkış iddiası yapılmaz.
 6. Giriş transient testi yalnızca tanımlı test seviyeleri ve onaylı prosedürle yapılır.
 
 ## Kaynaklar
