@@ -14,6 +14,7 @@
 - [x] Firmware arayüz sözleşmesi
 - [x] Üretim release kontrol listesi
 - [x] Bring-up ve test prosedürü
+- [x] SYS-001…SYS-011 ve PCB-001…PCB-006 gereksinimleri için izlenebilir doğrulama matrisi
 
 ## Henüz tamamlanmamış fiziksel/CAD çıktıları
 
@@ -26,6 +27,10 @@
 - [ ] CAM/DFM onayı
 - [ ] Fiziksel prototip üretimi
 - [ ] Elektriksel, termal, EMC, RF ve RS-485 test sonuçları
+
+## Doğrulama planı durumu
+
+Doğrulama matrisi tüm 17 sistem/PCB gereksinimini yöntem, kanıt, kabul ölçütü ve NOT RUN/BLOCKED/OPEN durumuyla eşleştirir. Bu bir test raporu değildir; CAD ve prototip bulunmadığı için hiçbir donanım testi PASS olarak işaretlenmemiştir. Transient profili, RS-485 çalışma profili, nominal giriş ve sayısal kabul limitleri test öncesi dondurulmalıdır.
 
 ## Son mühendislik incelemesinde eklenen kritik kontroller
 
