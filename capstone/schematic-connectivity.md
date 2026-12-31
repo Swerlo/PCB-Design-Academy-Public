@@ -10,6 +10,7 @@
 | F1/Q1/D1 | VIN_RAW | VIN_PROTECTED | Sigorta, ters polarite ve TVS koordinasyonu açık |
 | U1 TPS54202 | VIN_PROTECTED, GND | SW → L1 → +3V3 | 3.3 V feedback; detay power-design-calculations.md |
 | U1 FB | +3V3 bölücü | FB | 100 kΩ / 22.1 kΩ ön seçim |
+| U1 CFF | VOUT–FB, R_TOP'a paralel | Feed-forward | 47–56 pF C0G aday; exact değer loop-stability incelemesine bağlı |
 | U1 BOOT | BOOT | 100 nF → SW | IC'ye çok yakın |
 | TP1/TP2 | +3V3/GND | Test noktaları | Ölçüm probu için erişilebilir |
 
