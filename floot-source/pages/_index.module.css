@@ -174,3 +174,29 @@
 .labSection p{margin:0}
 .labDetail>p{line-height:1.8}
 @media(max-width:760px){.labSection{padding:13px 12px;margin:14px 0}.labSection li{font-size:12px!important}.labMeta{font-size:8px}}
+
+.labAssessment{margin:22px 0;padding:18px;border:1px solid #315847;border-radius:12px;background:linear-gradient(145deg,rgba(20,55,43,.48),rgba(10,20,22,.4))}
+.labAssessmentHead,.labChecklistHead,.labScoreSummary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.labAssessment h3,.labChecklistHead h3{margin:5px 0 10px;font-size:14px}
+.labEyebrow{font:9px var(--font-family-monospace);letter-spacing:.13em;color:#8ac9a7}
+.labScore{font:700 13px var(--font-family-monospace);color:#9fe0b7}
+.labOptions{display:grid;gap:8px;margin:14px 0}
+.labOption{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:11px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:inherit;cursor:pointer;line-height:1.5}
+.labOption b{color:#85cda1}
+.labOption:hover,.labOption:focus-visible{border-color:#70b88d}
+.labCorrect{border-color:#50b77b!important;background:rgba(36,120,73,.16)!important}
+.labWrong{border-color:#c66b62!important;background:rgba(150,50,45,.13)!important}
+.labFeedback{padding:10px 12px;border-left:3px solid #70b88d;background:rgba(30,90,58,.14);line-height:1.65}
+.labChecklistHead{margin-top:20px}
+.labChecklistHead span{font:10px var(--font-family-monospace);color:#9fe0b7}
+.labDisclaimer{font-size:11px!important;color:var(--muted);line-height:1.6}
+.labCheck{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px;line-height:1.55;cursor:pointer}
+.labCheck input{accent-color:#58b780;margin-top:3px;width:16px;height:16px;flex:none}
+.labScoreSummary{display:grid;grid-template-columns:1fr auto;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;gap:9px}
+.labScoreSummary b{font-family:var(--font-family-monospace);color:#9fe0b7}
+.labDownload{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:16px 0;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--card)}
+.labDownload div{display:grid;gap:5px}
+.labDownload b{font-size:13px}
+.labDownload small{font-size:10px;color:var(--muted);line-height:1.5}
+.labDownload a{white-space:nowrap;color:#a6e4bb;border:1px solid #4b8d66;border-radius:7px;padding:10px 12px;text-decoration:none;font-size:11px;font-weight:700}
+@media(max-width:600px){.labAssessment{padding:13px}.labDownload{align-items:flex-start;flex-direction:column}.labDownload a{width:100%;text-align:center;box-sizing:border-box}}

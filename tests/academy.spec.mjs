@@ -40,6 +40,9 @@ test("labs, capstone, and searchable glossary open", async ({ page }) => {
     const label = "LAB " + String(i + 1).padStart(2, "0");
     await page.getByRole("button", { name: new RegExp(label) }).click();
     await expect(page.getByRole("heading", { name: "Uygulama adımları" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Teknik kontrol sorusu" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Uygulama öz değerlendirmesi" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Paketi indir/ })).toHaveAttribute("href", "/downloads/pcb-lab-starter-packs.zip");
     await expect(page.getByText(labGoals[i], { exact: false })).toBeVisible();
   }
 
@@ -199,4 +202,14 @@ test("application assessment rejects a wrong answer and allows a correct retry",
   await lesson.getByRole("button", { name: /B · 3.6 V; çünkü normal çalışma aralığı budur/ }).click();
   await expect(lesson.getByText(/Tasarım kararın doğru/)).toBeVisible();
   await expect(completion).toBeEnabled();
+});
+
+test("lab assessment gives feedback and supports evidence self-check", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("aside button").filter({ hasText: "Laboratuvar" }).click();
+  await page.getByRole("button", { name: /LAB 01/ }).click();
+  await page.getByRole("button", { name: /A · Besleme gerilimi, LED ileri gerilimi ve hedef akım/ }).click();
+  await expect(page.getByText(/Doğru\./)).toBeVisible();
+  await page.getByRole("checkbox").first().check();
+  await expect(page.getByText("1/4 kontrol")).toBeVisible();
 });

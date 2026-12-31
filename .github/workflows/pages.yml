@@ -29,6 +29,10 @@ jobs:
         run: npm install
       - name: TypeScript typecheck
         run: npm run typecheck
+      - name: Package downloadable lab starter kits
+        run: |
+          mkdir -p public/downloads
+          zip -qr public/downloads/pcb-lab-starter-packs.zip lab-packs
       - name: Build application
         run: npm run build
       - name: Install Chromium for browser tests
