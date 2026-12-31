@@ -1,0 +1,5 @@
+case,Vs_V,Vf_V,R_ohm,If_mA,formula,interpretation
+Nominal ideal resistor,5.0,2.0,600,5.000,(Vs-Vf)/R,Calculated resistance for nominal target
+Nominal selected E24 resistor,5.0,2.0,620,4.839,(Vs-Vf)/R,Illustrative 620 ohm choice
+High-current illustrative corner,5.25,1.8,589,5.858,(Vs_max-Vf_min)/R_min,Uses 620 ohm minus 5 percent
+Low-current illustrative corner,4.75,2.2,651,3.917,(Vs_min-Vf_max)/R_max,Uses 620 ohm plus 5 percent

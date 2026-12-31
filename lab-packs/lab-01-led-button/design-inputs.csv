@@ -1,0 +1,10 @@
+parameter,value,unit,status,source_or_action
+Supply nominal,5.0,V,ASSUMPTION,Replace with measured/source specification
+Supply minimum,4.75,V,ASSUMPTION,Confirm source tolerance
+Supply maximum,5.25,V,ASSUMPTION,Confirm source tolerance
+LED forward voltage nominal,2.0,V,ILLUSTRATIVE,Replace with selected LED datasheet at target current
+LED forward voltage minimum,1.8,V,ILLUSTRATIVE,Replace with datasheet minimum over operating conditions
+LED forward voltage maximum,2.2,V,ILLUSTRATIVE,Replace with datasheet maximum over operating conditions
+Target LED current,5.0,mA,DESIGN_TARGET,Confirm LED rating and brightness requirement
+Series resistor nominal,620,ohm,ILLUSTRATIVE,E24 example; recalculate for actual LED
+Resistor tolerance,5,percent,ASSUMPTION,Confirm selected resistor series
