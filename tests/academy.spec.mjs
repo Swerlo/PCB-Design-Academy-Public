@@ -58,6 +58,26 @@ test("service worker registers and pre-caches the production app bundles", async
 });
 
 test("all 18 lessons open with matching technical references and visual guidance", async ({ page }) => {
+  const sourceChecks = [
+    "Typical design flow",
+    "Read a datasheet systematically",
+    "ERC",
+    "Library checks",
+    "DFM: Design for Manufacturability",
+    "Placement priorities",
+    "Stack-up design process",
+    "Transmission-line structures",
+    "Reflection coefficient",
+    "Power-distribution network",
+    "Coupling mechanisms",
+    "Prototype bring-up",
+    "RF system view",
+    "Shield termination",
+    "S-parameter measurements with a VNA",
+    "Differential pair routing",
+    "Where heat comes from",
+    "Requirements traceability",
+  ];
   const titles = [
     "PCB tasarımına giriş",
     "Elektronik bileşenler ve datasheet",
@@ -87,8 +107,13 @@ test("all 18 lessons open with matching technical references and visual guidance
     await expect(lesson.getByRole("heading", { name: "Şimdi sen dene" })).toBeVisible();
     await expect(lesson.locator("img[alt]").first()).toHaveAttribute("alt", /.+/);
     await expect(lesson.locator("figure a[href*='commons.wikimedia.org']").first()).toHaveAttribute("href", /File:/);
+    await expect(lesson.getByText("Bu çalışmanın sonunda elinde ne olmalı?", { exact: true })).toBeVisible();
+    await expect.poll(
+      () => lesson.locator("img").evaluate((img) => img.complete && img.naturalWidth > 0),
+      { timeout: 20000 }
+    ).toBe(true);
     await lesson.locator("details summary").click();
-    await expect(lesson.locator("details")).toContainText(/Module (0?[1-9]|1[0-8])/);
+    await expect(lesson.locator("details")).toContainText(sourceChecks[titles.indexOf(title)]);
     await page.getByRole("button", { name: "← Tüm dersler" }).click();
   }
 });
