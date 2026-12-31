@@ -23,6 +23,11 @@ test("labs, capstone, and searchable glossary open", async ({ page }) => {
   await page.locator("aside button").filter({ hasText: "Laboratuvar" }).click();
   await page.getByRole("button", { name: /LAB 01/ }).click();
   await expect(page.getByText("Uygulama adımları", { exact: true })).toBeVisible();
+  for (let i = 1; i < 11; i++) {
+    const label = "LAB " + String(i + 1).padStart(2, "0");
+    await page.getByRole("button", { name: new RegExp(label) }).click();
+    await expect(page.locator(".labDetail").nth(i).getByRole("heading", { name: "Uygulama adımları" })).toBeVisible();
+  }
 
   await page.locator("aside button").filter({ hasText: "Bitirme Projesi" }).click();
   await expect(page.getByText(/Henüz KiCad şematiği/i)).toBeVisible();
@@ -39,6 +44,9 @@ test("mobile layout has no horizontal page overflow", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");
   await expect(page.locator("aside button").first()).toBeVisible();
+  await page.locator("aside button").filter({ hasText: "Dersler" }).click();
+  await page.getByRole("button", { name: "PCB tasarımına giriş dersini aç" }).click();
+  await expect(page.locator('article[id="selected-lesson"]')).toBeVisible();
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     document: document.documentElement.scrollWidth,
@@ -66,7 +74,7 @@ test("all 18 lessons open with matching technical references and visual guidance
     "DFM: Design for Manufacturability",
     "Placement priorities",
     "Stack-up design process",
-    "Transmission-line structures",
+    "Common structures",
     "Reflection coefficient",
     "Power-distribution network",
     "Coupling mechanisms",
@@ -113,7 +121,7 @@ test("all 18 lessons open with matching technical references and visual guidance
       { timeout: 20000 }
     ).toBe(true);
     await lesson.locator("details").nth(1).locator("summary").click();
-    await expect(lesson.locator("details")).toContainText(sourceChecks[titles.indexOf(title)]);
+    await expect(lesson.locator("details").nth(1)).toContainText(sourceChecks[titles.indexOf(title)]);
     await page.getByRole("button", { name: "← Tüm dersler" }).click();
   }
 });
