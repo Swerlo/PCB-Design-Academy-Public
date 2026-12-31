@@ -187,6 +187,10 @@ test("application assessment rejects a wrong answer and allows a correct retry",
   const completion = lesson.getByRole("button", { name: /İki aşamayı da geçerek dersi tamamla/ });
   await expect(completion).toBeDisabled();
 
+  // Pass the foundational concept stage so this test isolates application-answer retry behavior.
+  await lesson.locator('button[class*="answer"]').first().click();
+  await expect(lesson.getByText(/Temel kavram doğru/)).toBeVisible();
+
   const applicationChoices = lesson.locator('button[class*="answer"]').nth(3);
   await applicationChoices.click();
   await expect(lesson.getByText(/Bu seçim henüz doğru değil/)).toBeVisible();
