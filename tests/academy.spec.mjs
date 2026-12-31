@@ -11,7 +11,7 @@ test("main learning flow, quiz, and local progress", async ({ page }) => {
   await expect(lesson.getByRole("heading", { name: "Aşamalı öğrenme kontrolü" })).toBeVisible();
   await lesson.locator("button").filter({ hasText: /^A ·/ }).first().click();
   await expect(lesson.getByText(/Temel kavram doğru/)).toBeVisible();
-  await lesson.locator("button").filter({ hasText: /^A ·/ }).nth(3).click();
+  await lesson.getByRole("button", { name: /A · Boyut, besleme, arayüz ve çevre koşullarını ölçülebilir gereksinimlere çevirmek/ }).click();
   await expect(lesson.getByText(/Tasarım kararın doğru/)).toBeVisible();
 
   await page.getByRole("button", { name: /İki aşamayı da geçerek dersi tamamla/ }).click();
