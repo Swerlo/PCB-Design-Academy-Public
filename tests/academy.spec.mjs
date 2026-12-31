@@ -56,3 +56,39 @@ test("service worker registers and pre-caches the production app bundles", async
     return keys.some((request) => new URL(request.url).pathname.includes("/assets/"));
   })).toBe(true);
 });
+
+test("all 18 lessons open with matching technical references and visual guidance", async ({ page }) => {
+  const titles = [
+    "PCB tasarımına giriş",
+    "Elektronik bileşenler ve datasheet",
+    "Şematik tasarım ve ERC",
+    "KiCad proje ve kütüphaneler",
+    "Footprint ve üretim kuralları",
+    "Placement ve kritik yerleşim",
+    "Stack-up ve dönüş akımı",
+    "Empedans kontrollü hatlar",
+    "Sinyal bütünlüğü (SI)",
+    "Güç bütünlüğü (PI) ve PDN",
+    "EMI / EMC tasarım",
+    "Üretim, montaj ve bring-up",
+    "RF ve mikrodalga PCB",
+    "RF konnektör, kablo ve ekranlama",
+    "VNA ile S11/S21 ölçümü",
+    "Yüksek hızlı arayüzler",
+    "Termal ve mekanik güvenilirlik",
+    "Tasarım doğrulama ve review",
+  ];
+  await page.goto("/");
+  await page.locator("aside button").filter({ hasText: "Dersler" }).click();
+  for (const title of titles) {
+    await page.getByRole("button", { name: title + " dersini aç" }).click();
+    const lesson = page.locator('article[id="selected-lesson"]');
+    await expect(lesson.getByRole("heading", { name: title })).toBeVisible();
+    await expect(lesson.getByRole("heading", { name: "Şimdi sen dene" })).toBeVisible();
+    await expect(lesson.locator("img[alt]").first()).toHaveAttribute("alt", /.+/);
+    await expect(lesson.locator("figure a[href*='commons.wikimedia.org']").first()).toHaveAttribute("href", /File:/);
+    await lesson.locator("details.sourceDetails summary").click();
+    await expect(lesson.locator("details.sourceDetails")).not.toContainText("Bu modülün ek teknik kaynağı henüz yüklenemedi.");
+    await page.getByRole("button", { name: "← Tüm dersler" }).click();
+  }
+});
