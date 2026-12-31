@@ -213,5 +213,5 @@ test("lab assessment gives feedback and supports evidence self-check", async ({ 
   await page.getByRole("button", { name: /A · Besleme gerilimi, LED ileri gerilimi ve hedef akım/ }).click();
   await expect(page.getByText(/Doğru\./)).toBeVisible();
   await page.getByRole("checkbox").first().check();
-  await expect(page.getByText("1/4 kontrol")).toBeVisible();
+  await expect(page.getByText("1/7 kontrol")).toBeVisible();
 });
