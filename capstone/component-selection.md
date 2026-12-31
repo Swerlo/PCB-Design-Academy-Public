@@ -31,6 +31,7 @@ ESP32-C3-MINI-1U, RF transceiver ve Wi-Fi/BLE işlevini kendi modülü içinde b
 - [TPS54202 datasheet Rev. C](https://www.ti.com/lit/ds/symlink/tps54202.pdf) — Şubat 2026 revizyonu
 - [THVD1450 — TI](https://www.ti.com/product/THVD1450)
 - [TPS54202 — TI](https://www.ti.com/product/TPS54202)
+- [TPS542021 — TI (yeni alternatif)](https://www.ti.com/product/TPS542021)
 - [TPS54202 datasheet](https://www.ti.com/lit/ds/symlink/tps54202.pdf)
 
 ## Açık maddeler
