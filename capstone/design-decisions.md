@@ -10,9 +10,10 @@
 | 006 | RS-485 PHY | TI THVD1450 ön seçimi | 3.3 V sistem ve yarı çift yönlü saha arayüzü | Ön seçim |
 | 007 | Ana regülatör | TI TPS54202, 3.3 V çıkış | 4.5–28 V giriş, 2 A sınıfı; üretici datasheet hesapları | Ön seçim; termal doğrulama açık |
 | 008 | Feedback bölücü | 100 kΩ / 22.1 kΩ, %1 | 0.596 V tipik referans ile yaklaşık 3.293 V hesaplanır | Hesaplandı; tolerans analizi/test açık |
-| 009 | Buck endüktörü | 10 µH başlangıç değeri | TI minimum endüktans hesabı, 16 V giriş ve 2 A varsayımıyla yaklaşık 8.66 µH | Ön seçim; Isat/Irms/DCR seçimi açık |
+| 009 | Buck endüktörü | 15 µH nominal ön seçim, ±20% tolerans varsayımı | 16 V, 2 A ve 390 kHz alt sınırında Lmin≈11.1 µH; 15 µH parçanın −20% alt sınırı 12 µH | Geçici; tepe akımı/2.5 A min. akım limiti marjı dar, exact MPN ve prototip doğrulaması açık |
 | 010 | Giriş TVS | Şimdilik parça seçilmedi | Transient dalga şekli ve kaynak empedansı bilinmeden clamp koordinasyonu yapılamaz | Açık |
 | 011 | RF ölçüm yapısı | Modülden bağımsız 50 Ω test kuponu | Modülün U.FL anten yolu ile test kuponu birbirinden ayrı tutulur | Mimari kararı |
+| 012 | Çıkış kapasitansı | 3.3 V bias altında en az 33 µF efektif COUT hedefi | TI Eq. 14 ile fO<40 kHz koşulu yaklaşık COUT>29.9 µF gerektirir; 33 µF tasarım hedefi marj bırakır | Geçici hedef; exact MPN DC-bias/tolerans/yaşlanma eğrisi açık |
 
 ## Önemli varsayımlar
 - 9–16 V, nominal çalışma aralığıdır; transient test seviyesi olarak yorumlanmaz.
