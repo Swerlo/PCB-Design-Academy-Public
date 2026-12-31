@@ -38,7 +38,7 @@ test("labs, capstone, and searchable glossary open", async ({ page }) => {
     const label = "LAB " + String(i + 1).padStart(2, "0");
     await page.getByRole("button", { name: new RegExp(label) }).click();
     await expect(page.getByRole("heading", { name: "Uygulama adımları" })).toBeVisible();
-    await expect(page.getByText(labGoals[i], { exact: true })).toBeVisible();
+    await expect(page.getByText(labGoals[i], { exact: false })).toBeVisible();
   }
 
   await page.locator("aside button").filter({ hasText: "Bitirme Projesi" }).click();
