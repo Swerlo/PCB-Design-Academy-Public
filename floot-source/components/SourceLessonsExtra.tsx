@@ -76,4 +76,69 @@ Draw a 2.4 GHz module-to-U.FL-to-coax-to-antenna block. Identify each 50-ohm int
 4. What parameters matter when selecting an LNA or PA?
 
 **Key takeaway:** RF performance belongs to the complete interconnect and system, not to the trace width alone.`
+,"docs/04-kicad-project-and-libraries.md": `# Module 04 - KiCad Project and Library Discipline
+
+## 1. What a KiCad project contains
+A KiCad project groups the schematic, PCB layout, project settings, symbol/footprint library tables, and supporting files. Keep the project in one clearly named folder and use version control or dated releases so that schematic and PCB revisions do not drift apart.
+
+## 2. Symbol, footprint, and 3D model
+A symbol describes electrical pins and function. A footprint describes copper pads, holes, solder mask, courtyard, and assembly outline. A 3D model helps check height and mechanical fit. These are related representations, not interchangeable drawings.
+
+## 3. A safe beginner workflow
+1. Create a new project in a dedicated folder.
+2. Add one simple component to the schematic.
+3. Confirm its reference designator and value.
+4. Assign a footprint only after checking the manufacturer package drawing.
+5. Compare symbol pin numbers with footprint pad numbers.
+6. Update the PCB from the schematic and inspect the footprint.
+7. Save a project copy before changing library assignments.
+
+## 4. Library checks
+Prefer maintained KiCad libraries or a controlled project library. Record the source, revision, manufacturer part number, and any local modifications. Never assume that a footprint is correct just because it appears in the library browser.
+
+## 5. Common beginner mistakes
+- Editing a global library when a project-specific library was intended.
+- Choosing a footprint by package name alone.
+- Ignoring pin-1 orientation or exposed thermal pads.
+- Renaming or moving project files outside the project manager.
+- Updating the PCB without checking whether the schematic changed.
+
+## Practical exercise
+On paper, draw a symbol with pins 1 and 2 and a matching two-pad footprint. Label both ends 1 and 2. Then write one sentence explaining why matching pad numbers matters.
+
+## Review
+1. What does a symbol describe?
+2. What does a footprint describe?
+3. Which manufacturer document should be checked before accepting a footprint?
+
+**Key takeaway:** A clean project and verified libraries prevent simple documentation mistakes from becoming real assembly faults.`,
+"docs/17-thermal-mechanical-reliability.md": `# Module 17 - Thermal and Mechanical Reliability
+
+## 1. Where heat comes from
+Electronic components dissipate power. That heat moves through the package, solder joints, copper planes, vias, PCB laminate, enclosure, and surrounding air. The actual junction temperature depends on the complete thermal path and test conditions, not on one datasheet number alone.
+
+## 2. Read thermal data carefully
+Junction temperature is the temperature of the semiconductor junction. Thermal resistance values such as RθJA or RθJC are measured using defined test arrangements. They are useful for comparison and estimation, but they do not guarantee the temperature of a different PCB and enclosure.
+
+## 3. PCB techniques
+- Use copper area to spread heat where electrically appropriate.
+- Use thermal vias to transfer heat between copper layers.
+- Follow exposed-pad soldering recommendations.
+- Keep heat-sensitive components away from hot devices when possible.
+- Check airflow, enclosure contact, mounting, and ambient temperature.
+- Confirm temperature by measurement on a representative prototype.
+
+## 4. Mechanical reliability
+Large connectors, heavy components, cables, mounting screws, vibration, and shock create mechanical loads. Provide suitable mounting and strain relief so that cable pull is not carried only by solder joints. Respect component height, board-edge clearance, keep-out zones, and enclosure tolerances.
+
+## 5. Practical beginner review
+Draw a regulator, the PCB copper beneath it, and three arrows showing heat spreading from the component into the copper and across the board. Separately draw a cable entering a connector and show where a clamp or strain relief carries the pulling force.
+
+## 6. Review questions
+1. Why is a datasheet thermal-resistance value not a guaranteed board temperature?
+2. What do thermal vias help accomplish?
+3. Why should cable pull be supported mechanically?
+
+**Key takeaway:** Thermal and mechanical paths are part of PCB design and must be reviewed and verified on the real assembly.`
+
 } as const;
