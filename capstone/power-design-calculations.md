@@ -73,6 +73,16 @@ C_{OUT,MIN,390kHz}=\frac{2\times0.35}{390000\times0.10}=17.95\,\mu F
 
 Bu yaklaşık hesap, kontrol döngüsü, ESR/ESL, DC bias ve PCB parasitiklerini tek başına kapsamaz. Ayrıca TI Denklem 14'e göre kontrol döngüsü geçiş frekansı için yaklaşık fO = 3.95/(VOUT × COUT) bağıntısı kullanılır. VOUT=3.3 V için fO'nun 40 kHz altında kalması adına efektif COUT en az 29.9 µF olmalıdır. Bu nedenle 18 µF yük-adımı hesabını karşılamak yeterli değildir: tasarım hedefi, 3.3 V DC bias, tolerans, sıcaklık ve yaşlanma sonrasında en az 33 µF efektif kapasitedir. 2 × 22 µF / 10 V adayının bu koşulu sağladığı henüz kanıtlanmamıştır; exact MPN ve üretici DC-bias eğrisi olmadan BOM dondurulamaz. Osiloskopla yük adımı ve kararlılık testi ayrıca yapılmalıdır.
 
+### 4.1 Feed-forward kondansatörü (CFF) — açık karar
+
+TPS54202 veri sayfası, düşük ESR'li seramik COUT kullanıldığında faz marjını iyileştirmek için üst feedback direncine paralel CFF kullanılabileceğini belirtir. Üretici Denklem 16:
+
+[
+C_{FF}=rac{1}{2\pi f_O R_{TOP}}
+]
+
+33 µF efektif COUT hedefinde Denklem 14 yaklaşık fO=36.3 kHz verir. RTOP=100 kΩ ile CFF hesabı yaklaşık 44 pF çıkar. **47–56 pF C0G** başlangıç adayıdır; TI'nin 3.3 V referans tablosunda 56 pF yer alır. Ancak gerçek değer, seçilecek kondansatörün efektif kapasitesi/ESR'si ve gerçek PCB parazitleriyle birlikte kontrol edilmelidir. Bu değer henüz kesin BOM kararı değildir; loop-stability analizi ve prototip ölçümü olmadan dondurulmaz.
+
 ## 5. Yük bütçesi ve güç marjı
 
 | Yük | Ön tasarım yaklaşımı |
@@ -116,6 +126,7 @@ TPS54202'nin çalışma VIN üst sınırı 28 V'tur; bu değer transient dayanı
 4. 0.1 A → 0.5 A ve uygun daha yüksek yük adımları uygulanır.
 5. Regülatör, endüktör ve çevre PCB sıcaklıkları kararlı termal koşulda kaydedilir.
 6. 2 A köşe koşulu için endüktör tepe akımı ile TPS54202 yüksek taraf minimum akım limitinin marjı ayrıca doğrulanır; bu marj kapanmadan 2 A sürekli çıkış iddiası yapılmaz.
+7. Düşük ESR seramik COUT ile CFF ihtiyacı/değeri, gerçek COUT ve loop-stability analiziyle doğrulanır.
 6. Giriş transient testi yalnızca tanımlı test seviyeleri ve onaylı prosedürle yapılır.
 
 ## Kaynaklar
