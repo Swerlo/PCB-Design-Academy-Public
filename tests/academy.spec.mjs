@@ -21,12 +21,24 @@ test("main learning flow, quiz, and local progress", async ({ page }) => {
 test("labs, capstone, and searchable glossary open", async ({ page }) => {
   await page.goto("/");
   await page.locator("aside button").filter({ hasText: "Laboratuvar" }).click();
-  await page.getByRole("button", { name: /LAB 01/ }).click();
-  await expect(page.getByText("Uygulama adımları", { exact: true })).toBeVisible();
-  for (let i = 1; i < 11; i++) {
+  const labGoals = [
+    "LED/buton devresini şematikten iki katmanlı karta taşı.",
+    "Switching regülatörün sıcak akım döngüsünü küçült.",
+    "Sinyal katmanlarına kesintisiz referans tanımla.",
+    "Gerçek stack-up ile kontrollü empedans ön hesabı yap.",
+    "Empedans ve skew kurallarını uygula.",
+    "Besleme pinindeki yüksek frekans akım döngüsünü küçült.",
+    "Terminasyon, bias ve ESD koruma tasarla.",
+    "Konnektör girişinde transient ve filtreleme yaklaşımı kur.",
+    "Kalibrasyonla temel yansıma/iletim ölçümünü planla.",
+    "Pigtail ve 360° ekran sonlandırmayı karşılaştır.",
+    "Revizyon kontrollü release paketi oluştur.",
+  ];
+  for (let i = 0; i < 11; i++) {
     const label = "LAB " + String(i + 1).padStart(2, "0");
     await page.getByRole("button", { name: new RegExp(label) }).click();
-    await expect(page.getByRole("heading", { name: "Uygulama adımları" })).toHaveCount(i + 1);
+    await expect(page.getByRole("heading", { name: "Uygulama adımları" })).toBeVisible();
+    await expect(page.getByText(labGoals[i], { exact: true })).toBeVisible();
   }
 
   await page.locator("aside button").filter({ hasText: "Bitirme Projesi" }).click();
