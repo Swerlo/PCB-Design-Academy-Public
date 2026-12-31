@@ -15,6 +15,7 @@
 | 011 | RF ölçüm yapısı | Modülden bağımsız 50 Ω test kuponu | Modülün U.FL anten yolu ile test kuponu birbirinden ayrı tutulur | Mimari kararı |
 | 012 | Çıkış kapasitansı | 3.3 V bias altında en az 33 µF efektif COUT hedefi | TI Eq. 14 ile fO<40 kHz koşulu yaklaşık COUT>29.9 µF gerektirir; 33 µF tasarım hedefi marj bırakır | Geçici hedef; exact MPN DC-bias/tolerans/yaşlanma eğrisi açık |
 | 013 | Buck alternatif incelemesi | TPS542021, TPS54202 için olası yeni alternatif olarak değerlendirilecek | TI ürün sayfası daha yeni alternatif olarak listeliyor; veri sayfası ve gerçek devre koşulları karşılaştırılmalı | Açık; doğrudan ikame kararı verilmedi |
+| 014 | Feedback feed-forward | 47–56 pF C0G başlangıç adayı | TI Eq. 16 ve 3.3 V referans tablosu; gerçek COUT ve loop-stability ile doğrulanmalı | Açık; değer dondurulmadı |
 
 ## Önemli varsayımlar
 - 9–16 V, nominal çalışma aralığıdır; transient test seviyesi olarak yorumlanmaz.
