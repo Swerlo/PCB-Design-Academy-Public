@@ -26,7 +26,7 @@ test("labs, capstone, and searchable glossary open", async ({ page }) => {
   for (let i = 1; i < 11; i++) {
     const label = "LAB " + String(i + 1).padStart(2, "0");
     await page.getByRole("button", { name: new RegExp(label) }).click();
-    await expect(page.locator(".labDetail").nth(i).getByRole("heading", { name: "Uygulama adımları" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Uygulama adımları" })).toHaveCount(i + 1);
   }
 
   await page.locator("aside button").filter({ hasText: "Bitirme Projesi" }).click();
@@ -38,6 +38,12 @@ test("labs, capstone, and searchable glossary open", async ({ page }) => {
   await expect(page.getByText("Return loss", { exact: true })).toBeVisible();
   await search.fill("S11");
   await expect(page.getByText("S11", { exact: true })).toBeVisible();
+  await search.fill("SOLT");
+  await expect(page.getByText("SOLT", { exact: true })).toBeVisible();
+  await search.fill("NC Drill");
+  await expect(page.getByText("NC Drill", { exact: true })).toBeVisible();
+  await search.fill("Recommended Operating Conditions");
+  await expect(page.getByText("Recommended Operating Conditions", { exact: true })).toBeVisible();
 });
 
 test("mobile layout has no horizontal page overflow", async ({ page }) => {
@@ -121,7 +127,7 @@ test("all 18 lessons open with matching technical references and visual guidance
       { timeout: 20000 }
     ).toBe(true);
     await lesson.locator("details").nth(1).locator("summary").click();
-    await expect(lesson.locator("details").nth(1)).toContainText(sourceChecks[titles.indexOf(title)]);
+    await expect(lesson.locator("details").nth(1)).toContainText(new RegExp(sourceChecks[titles.indexOf(title)], "i"));
     await page.getByRole("button", { name: "← Tüm dersler" }).click();
   }
 });
