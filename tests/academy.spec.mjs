@@ -8,7 +8,7 @@ test("main learning flow, quiz, and local progress", async ({ page }) => {
   await page.getByText("PCB tasarımına giriş", { exact: true }).click();
   const lesson = page.locator('article[id="selected-lesson"]');
   await expect(lesson).toBeVisible();
-  await expect(lesson.getByRole("heading", { name: "Mini sınav" })).toBeVisible();
+  await expect(lesson.getByRole("heading", { name: "Aşamalı öğrenme kontrolü" })).toBeVisible();
   await lesson.locator("button").filter({ hasText: /^A ·/ }).first().click();
   await expect(lesson.getByText(/Temel kavram doğru/)).toBeVisible();
   await lesson.locator("button").filter({ hasText: /^A ·/ }).nth(3).click();
@@ -133,6 +133,7 @@ test("all 18 lessons open with matching technical references and visual guidance
     const lesson = page.locator('article[id="selected-lesson"]');
     await expect(lesson.getByRole("heading", { name: title })).toBeVisible();
     await expect(lesson.getByRole("heading", { name: "Şimdi sen dene" })).toBeVisible();
+    await expect(lesson.getByText("AŞAMA 2 / TASARIM KARARI", { exact: true })).toBeVisible();
     await expect(lesson.locator("img[alt]").first()).toHaveAttribute("alt", /.+/);
     await expect(lesson.locator("figure a[href*='commons.wikimedia.org']").first()).toHaveAttribute("href", /File:/);
     await expect(lesson.getByRole("heading", { name: "Bu dersin sonunda ne yapabileceksin?" })).toBeVisible();
