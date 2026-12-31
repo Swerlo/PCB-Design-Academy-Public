@@ -8,11 +8,11 @@ Bu BOM eğitim prototipi için ön seçimdir. "Ön seçim" statüsü, footprint/
 | F1 | Giriş sigortası | TBD | Sürekli akım, açma eğrisi ve kesme kapasitesi hesaplanacak |
 | Q1 | Ters polarite | MOSFET topolojisi TBD | VDS, RDS(on), SOA, gate clamp ve termal |
 | D1 | Giriş TVS | TBD | Transient dalga şekli/kaynak empedansı olmadan seçilemez |
-| U1 | 3.3 V buck | TI TPS54202 | 4.5–28 V, 2 A sınıfı; ön hesap 100 kΩ/22.1 kΩ, 12 µH |
-| L1 | Buck endüktör | 15 µH nominal ön seçim (±20% alt sınır 12 µH) | Isat > tepe akım; Irms, DCR ve kayıp doğrulanacak |
+| U1 | 3.3 V buck | TI TPS54202 | 4.5–28 V, 2 A sınıfı; ön hesap 100 kΩ/22.1 kΩ; 15 µH nominal endüktör ön seçimi; kart hedefi 1 A |
+| L1 | Buck endüktör | 15 µH nominal ön seçim (±20% alt sınır 12 µH) | 2 A köşe koşulunda minimum current-limit marjı dar; Isat, Irms, DCR ve kayıp exact MPN ile doğrulanacak |
 | CIN | Giriş kapasitörü | ≥10 µF seramik + opsiyonel 100 nF | Gerilim sınıfı transient clamp'e göre kesinleşecek |
 | CBOOT | Bootstrap | 100 nF | BOOT-SW pinlerine yakın |
-| COUT | Buck çıkış | 2 × 22 µF, 10 V X7R ön seçim | DC bias altında efektif kapasite kontrolü |
+| COUT | Buck çıkış | 2 × 22 µF, 10 V X7R geçici aday | 3.3 V bias/tolerans/sıcaklık/yaşlanma sonrası efektif COUT ≥33 µF hedefi; exact MPN açık |
 | U2 | Ana MCU | ST STM32G0B1RBT6, LQFP64 | Pin mux, boot, debug ve paket kodu doğrulanacak |
 | U3 | RS-485 PHY | TI THVD1450 | 3.3 V uyum, DE/RE, bus yükü ve koruma doğrulanacak |
 | D2 | RS-485 koruma | TBD | Bus gerilimi, ESD, kapasitans ve clamp koordinasyonu |
