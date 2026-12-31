@@ -88,7 +88,7 @@ test("all 18 lessons open with matching technical references and visual guidance
     await expect(lesson.locator("img[alt]").first()).toHaveAttribute("alt", /.+/);
     await expect(lesson.locator("figure a[href*='commons.wikimedia.org']").first()).toHaveAttribute("href", /File:/);
     await lesson.locator("details.sourceDetails summary").click();
-    await expect(lesson.locator("details.sourceDetails")).not.toContainText("Bu modülün ek teknik kaynağı henüz yüklenemedi.");
+    await expect(lesson.locator("details.sourceDetails")).toContainText(/Module (0?[1-9]|1[0-8])/);
     await page.getByRole("button", { name: "← Tüm dersler" }).click();
   }
 });
