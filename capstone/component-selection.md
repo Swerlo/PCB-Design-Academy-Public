@@ -6,10 +6,13 @@
 | Ana MCU | ST STM32G0B1RBT6, LQFP64 | 1.7–3.6 V besleme aralığı; USART/SPI/GPIO/SWD | Sipariş kodu, pin mux, clock, boot ve güç bütçesi |
 | 2.4 GHz modül | Espressif ESP32-C3-MINI-1U | 3.0–3.6 V; harici anten konnektörü; güç kaynağı en az 0.5 A sağlayabilmeli | Besleme transient'i, footprint, RF keep-out, anten ve tam sipariş kodu |
 | RS-485 PHY | TI THVD1450 | 3–5.5 V yarı çift yönlü PHY; 50 Mbps azami sinyal hızı | DE/RE, gerçek baud rate, bus yükü, terminasyon ve koruma |
-| Buck | TI TPS54202 | 4.5–28 V giriş; 2 A sürekli çıkış sınıfı; 500 kHz nominal sabit frekans | Feedback, L/C, termal, EMI layout ve güncel alternatif incelemesi |
+| Buck | TI TPS54202 | 4.5–28 V giriş; cihaz 2 A sınıfında; kartın tasarım hedefi 1 A | 15 µH nominal ve efektif COUT ön seçimi; 2 A akım-limit marjı, termal, EMI layout ve güncel alternatif incelemesi |
 | Giriş koruma | Fuse + reverse-polarity MOSFET + TVS | Giriş hatası/transient riskleri | Dalga şekli/kaynak empedansı olmadan TVS seçilmez |
 | Debug | SWD header; USB-UART TBD | Programlama ve seri konsol | Pinout, lojik seviye ve ESD |
 | RF anten | U.FL/IPEX koaksiyel pigtail | Modülün RF çıkışını antene taşır | Anten MPN, kablo kaybı ve mekanik |
+
+## Buck regülatör alternatifi ve açık karar
+TI ürün sayfası TPS54202 için daha yeni TPS542021 alternatifini de listeler. Bu nedenle TPS54202 seçimi henüz dondurulmuş değildir. TPS542021; pin uyumluluğu, akım limiti, kontrol/kompanzasyon, termal davranış, EMI ve tedarik koşulları veri sayfası üzerinden karşılaştırılmadan doğrudan ikame edilmeyecektir.
 
 ## RF mimari notu
 ESP32-C3-MINI-1U, RF transceiver ve Wi-Fi/BLE işlevini kendi modülü içinde barındırır. STM32 ile bağlantı dijital UART/GPIO'dur. U.FL modülün RF anten çıkışıdır; modül ile U.FL arasında kullanıcı PCB'sinde ayrıca RF feedline tasarlanmaz. Ayrı 50 Ω test kuponu yalnızca empedans/VNA eğitimi içindir.
