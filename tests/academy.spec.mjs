@@ -42,7 +42,9 @@ test("labs, capstone, and searchable glossary open", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Uygulama adımları" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Teknik kontrol sorusu" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Uygulama öz değerlendirmesi" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Paketi indir/ })).toHaveAttribute("href", "/downloads/pcb-lab-starter-packs.zip");
+    await expect(page.getByRole("heading", { name: "Bu laboratuvarın çalışma notları" })).toBeVisible();
+    await expect(page.locator("textarea").last()).toBeVisible();
+    await expect(page.getByRole("link", { name: /Paketi indir/ })).toHaveCount(0);
     await expect(page.getByText(labGoals[i], { exact: false })).toBeVisible();
   }
 
