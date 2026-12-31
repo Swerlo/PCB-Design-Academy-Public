@@ -132,3 +132,19 @@
 .lessonPager button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--foreground);font-size:12px}
 .lessonPager button:disabled{opacity:.35;cursor:not-allowed}
 @media(max-width:760px){.lessonReader{margin-top:12px}.readerHero{padding:22px 18px}.readerHero:after{right:14px;top:14px;font-size:8px}.readerHero h1{font-size:34px;max-width:85%}.readerHero p{font-size:13px}.readerMeta{gap:6px}.readerMeta span{font-size:8px;padding:6px 8px}.readerSection{padding-top:22px}.readerSection h2{font-size:24px}.concept{grid-template-columns:26px 1fr;gap:10px}.concept p,.readerTasks li{font-size:13px}.lessonOpen{padding:8px 9px}.lessonPager{gap:8px}.lessonPager button{padding:12px}}
+
+
+/* Lesson visuals and beginner practice */
+.readerVisual{padding:24px 0 8px}
+.readerVisual>.eyebrow{margin-bottom:8px}
+.readerVisual h2{font:400 27px var(--font-family-display);margin:8px 0 16px;color:var(--foreground)}
+.readerVisual figure{margin:0;overflow:hidden;border:1px solid #35574e;border-radius:13px;background:#102027}
+.readerVisual figure>a{display:block;background:#f4f6f4;text-align:center}
+.readerVisual img{display:block;width:100%;max-height:390px;object-fit:contain;margin:0 auto}
+.readerVisual figcaption{display:flex;flex-direction:column;gap:7px;padding:13px 16px;color:#e6f1eb;font-size:12px;line-height:1.55}
+.readerVisual figcaption span{color:#a9c4b7;font-size:10px}
+.readerVisual figcaption a{color:#8bd0a9;text-decoration:underline}
+.readerTasks{padding:0;list-style:none;counter-reset:practice}
+.readerTasks li{counter-increment:practice;position:relative;margin:10px 0;padding:14px 14px 14px 48px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--foreground);font-size:14px;line-height:1.75}
+.readerTasks li:before{content:counter(practice);position:absolute;left:14px;top:14px;display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#1d3934;color:#8ad4aa;font:11px var(--font-family-monospace)}
+@media(max-width:760px){.readerVisual{padding-top:20px}.readerVisual h2{font-size:24px}.readerVisual img{max-height:280px}.readerVisual figcaption{padding:11px 12px}.readerTasks li{font-size:13px;padding:12px 12px 12px 44px}}
