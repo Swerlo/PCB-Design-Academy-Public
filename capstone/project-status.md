@@ -43,6 +43,7 @@
 6. Gerçek PCB üreticisinin stack-up'ı ve 50 Ω geometri.
 7. Konnektör, kablo, mekanik ölçüler ve çevresel profil.
 8. TPS542021 daha yeni buck alternatifi; pin/elektriksel/termal/EMI karşılaştırması.
+9. Düşük ESR seramik çıkış kapasitörleriyle CFF ihtiyacı ve gerçek loop-stability doğrulaması.
 
 ## Release kararı
 
