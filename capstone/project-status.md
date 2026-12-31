@@ -42,6 +42,7 @@
 5. RS-485 terminasyon/bias ve harici koruma seçimi.
 6. Gerçek PCB üreticisinin stack-up'ı ve 50 Ω geometri.
 7. Konnektör, kablo, mekanik ölçüler ve çevresel profil.
+8. TPS542021 daha yeni buck alternatifi; pin/elektriksel/termal/EMI karşılaştırması.
 
 ## Release kararı
 
