@@ -9,10 +9,12 @@ test("main learning flow, quiz, and local progress", async ({ page }) => {
   const lesson = page.locator('article[id="selected-lesson"]');
   await expect(lesson).toBeVisible();
   await expect(lesson.getByRole("heading", { name: "Mini sınav" })).toBeVisible();
-  await lesson.locator("button").filter({ hasText: /^A ·/ }).click();
-  await expect(lesson.getByText(/Doğru cevap\./)).toBeVisible();
+  await lesson.locator("button").filter({ hasText: /^A ·/ }).first().click();
+  await expect(lesson.getByText(/Temel kavram doğru/)).toBeVisible();
+  await lesson.locator("button").filter({ hasText: /^A ·/ }).nth(3).click();
+  await expect(lesson.getByText(/Tasarım kararın doğru/)).toBeVisible();
 
-  await page.getByRole("button", { name: /Dersi tamamlandı olarak işaretle/ }).click();
+  await page.getByRole("button", { name: /İki aşamayı da geçerek dersi tamamla/ }).click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("pcb-academy-done") || "[]"))).toContain("01");
   await page.locator("aside button").filter({ hasText: "Genel Bakış" }).click();
   await expect(page.getByText("1/18", { exact: true })).toBeVisible();
