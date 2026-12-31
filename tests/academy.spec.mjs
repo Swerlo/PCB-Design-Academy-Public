@@ -48,6 +48,12 @@ test("labs, capstone, and searchable glossary open", async ({ page }) => {
     await expect(page.getByText(labGoals[i], { exact: false })).toBeVisible();
   }
 
+  await page.getByRole("button", { name: /LAB 01/ }).click();
+  await page.getByText("Ayrıntılı KiCad uygulama föyünü aç").click();
+  await expect(page.getByText("KiCad kurulumu (ilk kez kullananlar için)", { exact: true })).toBeVisible();
+  await expect(page.getByText("Gerber Viewer'da tüm katmanları açıp kontrol et.", { exact: false })).toBeVisible();
+  await expect(page.getByText("Bitiş kontrolü", { exact: true })).toBeVisible();
+
   await page.locator("aside button").filter({ hasText: "Bitirme Projesi" }).click();
   await expect(page.getByText(/Henüz KiCad şematiği/i)).toBeVisible();
 
