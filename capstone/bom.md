@@ -9,7 +9,7 @@ Bu BOM eğitim prototipi için ön seçimdir. "Ön seçim" statüsü, footprint/
 | Q1 | Ters polarite | MOSFET topolojisi TBD | VDS, RDS(on), SOA, gate clamp ve termal |
 | D1 | Giriş TVS | TBD | Transient dalga şekli/kaynak empedansı olmadan seçilemez |
 | U1 | 3.3 V buck | TI TPS54202 | 4.5–28 V, 2 A sınıfı; ön hesap 100 kΩ/22.1 kΩ, 12 µH |
-| L1 | Buck endüktör | 12 µH ön seçim | Isat > tepe akım; Irms, DCR ve kayıp doğrulanacak |
+| L1 | Buck endüktör | 15 µH nominal ön seçim (±20% alt sınır 12 µH) | Isat > tepe akım; Irms, DCR ve kayıp doğrulanacak |
 | CIN | Giriş kapasitörü | ≥10 µF seramik + opsiyonel 100 nF | Gerilim sınıfı transient clamp'e göre kesinleşecek |
 | CBOOT | Bootstrap | 100 nF | BOOT-SW pinlerine yakın |
 | COUT | Buck çıkış | 2 × 22 µF, 10 V X7R ön seçim | DC bias altında efektif kapasite kontrolü |
