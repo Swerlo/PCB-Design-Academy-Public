@@ -172,9 +172,8 @@ test("all 18 application assessments have three choices and enforce retry before
   for (const title of titles) {
     await page.getByRole("button", { name: title + " dersini aç" }).click();
     const lesson = page.locator('article[id="selected-lesson"]');
-    const assessment = lesson.locator(".quizPanel");
-    await expect(assessment.getByText("AŞAMA 2 / TASARIM KARARI", { exact: true })).toBeVisible();
-    await expect(assessment.locator("button")).toHaveCount(6);
+    await expect(lesson.getByText("AŞAMA 2 / TASARIM KARARI", { exact: true })).toBeVisible();
+    await expect(lesson.locator('button[class*="answer"]')).toHaveCount(6);
     await expect(lesson.getByRole("button", { name: /İki aşamayı da geçerek dersi tamamla/ })).toBeDisabled();
     await page.getByRole("button", { name: "← Tüm dersler" }).click();
   }
@@ -188,7 +187,7 @@ test("application assessment rejects a wrong answer and allows a correct retry",
   const completion = lesson.getByRole("button", { name: /İki aşamayı da geçerek dersi tamamla/ });
   await expect(completion).toBeDisabled();
 
-  const applicationChoices = lesson.locator(".quizPanel button").nth(3);
+  const applicationChoices = lesson.locator('button[class*="answer"]').nth(3);
   await applicationChoices.click();
   await expect(lesson.getByText(/Bu seçim henüz doğru değil/)).toBeVisible();
   await expect(completion).toBeDisabled();
