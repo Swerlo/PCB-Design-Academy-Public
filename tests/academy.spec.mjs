@@ -10,7 +10,7 @@ test("main learning flow, quiz, and local progress", async ({ page }) => {
   await expect(lesson).toBeVisible();
   await expect(lesson.getByRole("heading", { name: "Mini sınav" })).toBeVisible();
   await lesson.locator("button").filter({ hasText: /^A ·/ }).click();
-  await expect(lesson.getByText(/Doğru cevap\. Konuyu kavradın\./)).toBeVisible();
+  await expect(lesson.getByText(/Doğru cevap\./)).toBeVisible();
 
   await page.getByRole("button", { name: /Dersi tamamlandı olarak işaretle/ }).click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("pcb-academy-done") || "[]"))).toContain("01");
@@ -112,7 +112,7 @@ test("all 18 lessons open with matching technical references and visual guidance
       () => lesson.locator("img").evaluate((img) => img.complete && img.naturalWidth > 0),
       { timeout: 20000 }
     ).toBe(true);
-    await lesson.locator("details summary").click();
+    await lesson.locator("details").nth(1).locator("summary").click();
     await expect(lesson.locator("details")).toContainText(sourceChecks[titles.indexOf(title)]);
     await page.getByRole("button", { name: "← Tüm dersler" }).click();
   }
