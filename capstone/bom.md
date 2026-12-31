@@ -13,6 +13,7 @@ Bu BOM eğitim prototipi için ön seçimdir. "Ön seçim" statüsü, footprint/
 | CIN | Giriş kapasitörü | ≥10 µF seramik + opsiyonel 100 nF | Gerilim sınıfı transient clamp'e göre kesinleşecek |
 | CBOOT | Bootstrap | 100 nF | BOOT-SW pinlerine yakın |
 | COUT | Buck çıkış | 2 × 22 µF, 10 V X7R geçici aday | 3.3 V bias/tolerans/sıcaklık/yaşlanma sonrası efektif COUT ≥33 µF hedefi; exact MPN açık |
+| CFF | Feedback feed-forward | 47–56 pF C0G başlangıç adayı | TI Eq. 16; exact COUT/loop-stability ile doğrulanmadan kesinleşmez |
 | U2 | Ana MCU | ST STM32G0B1RBT6, LQFP64 | Pin mux, boot, debug ve paket kodu doğrulanacak |
 | U3 | RS-485 PHY | TI THVD1450 | 3.3 V uyum, DE/RE, bus yükü ve koruma doğrulanacak |
 | D2 | RS-485 koruma | TBD | Bus gerilimi, ESD, kapasitans ve clamp koordinasyonu |
