@@ -152,3 +152,48 @@ test("all 18 lessons open with matching technical references and visual guidance
     await page.getByRole("button", { name: "← Tüm dersler" }).click();
   }
 });
+
+
+test("all 18 application assessments have three choices and enforce retry before completion", async ({ page }) => {
+  const titles = [
+    "PCB tasarımına giriş", "Elektronik bileşenler ve datasheet",
+    "Şematik tasarım ve ERC", "KiCad proje ve kütüphaneler",
+    "Footprint ve üretim kuralları", "Placement ve kritik yerleşim",
+    "Stack-up ve dönüş akımı", "Empedans kontrollü hatlar",
+    "Sinyal bütünlüğü (SI)", "Güç bütünlüğü (PI) ve PDN",
+    "EMI / EMC tasarım", "Üretim, montaj ve bring-up",
+    "RF ve mikrodalga PCB", "RF konnektör, kablo ve ekranlama",
+    "VNA ile S11/S21 ölçümü", "Yüksek hızlı arayüzler",
+    "Termal ve mekanik güvenilirlik", "Tasarım doğrulama ve review",
+  ];
+  await page.goto("/");
+  await page.locator("aside button").filter({ hasText: "Dersler" }).click();
+
+  for (const title of titles) {
+    await page.getByRole("button", { name: title + " dersini aç" }).click();
+    const lesson = page.locator('article[id="selected-lesson"]');
+    const assessment = lesson.locator(".quizPanel");
+    await expect(assessment.getByText("AŞAMA 2 / TASARIM KARARI", { exact: true })).toBeVisible();
+    await expect(assessment.locator("button")).toHaveCount(6);
+    await expect(lesson.getByRole("button", { name: /İki aşamayı da geçerek dersi tamamla/ })).toBeDisabled();
+    await page.getByRole("button", { name: "← Tüm dersler" }).click();
+  }
+});
+
+test("application assessment rejects a wrong answer and allows a correct retry", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("aside button").filter({ hasText: "Dersler" }).click();
+  await page.getByRole("button", { name: "Elektronik bileşenler ve datasheet dersini aç" }).click();
+  const lesson = page.locator('article[id="selected-lesson"]');
+  const completion = lesson.getByRole("button", { name: /İki aşamayı da geçerek dersi tamamla/ });
+  await expect(completion).toBeDisabled();
+
+  const applicationChoices = lesson.locator(".quizPanel button").nth(3);
+  await applicationChoices.click();
+  await expect(lesson.getByText(/Bu seçim henüz doğru değil/)).toBeVisible();
+  await expect(completion).toBeDisabled();
+
+  await lesson.getByRole("button", { name: /B · 3.6 V; çünkü normal çalışma aralığı budur/ }).click();
+  await expect(lesson.getByText(/Tasarım kararın doğru/)).toBeVisible();
+  await expect(completion).toBeEnabled();
+});
