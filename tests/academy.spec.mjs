@@ -6,7 +6,7 @@ test("main learning flow, quiz, and local progress", async ({ page }) => {
 
   await page.locator("aside button").filter({ hasText: "Dersler" }).click();
   await page.getByText("PCB tasarımına giriş", { exact: true }).click();
-  const lesson = page.locator(".lessonReader");
+  const lesson = page.locator('article[id="selected-lesson"]');
   await expect(lesson).toBeVisible();
   await expect(lesson.getByRole("heading", { name: "Mini sınav" })).toBeVisible();
   await lesson.locator("button").filter({ hasText: /^A ·/ }).click();
