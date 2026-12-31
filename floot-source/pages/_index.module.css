@@ -155,3 +155,11 @@
 .practiceCoach details{border-top:1px solid var(--border);padding-top:10px}
 .practiceCoach summary{font-size:12px;font-weight:650;color:var(--foreground);cursor:pointer}
 .practiceCoach details p{font-size:12px;line-height:1.75;color:var(--muted-foreground);margin:9px 0 0}
+
+.readerObjectives{margin:18px 0 24px;padding:18px 20px;border:1px solid var(--border);border-radius:10px;background:var(--card)}
+.readerObjectives h2{margin:5px 0 12px;font-size:17px;line-height:1.35}
+.readerObjectives ul{display:grid;gap:8px;margin:0;padding-left:19px}
+.readerObjectives li{font-size:13px;line-height:1.65;color:var(--muted-foreground);padding-left:3px}
+.readerObjectives details{margin-top:14px;border-top:1px solid var(--border);padding-top:11px}
+.readerObjectives summary{font-size:12px;font-weight:650;cursor:pointer;color:var(--foreground)}
+.readerObjectives details p{font-size:13px;line-height:1.8;color:var(--muted-foreground);margin:10px 0 0}
