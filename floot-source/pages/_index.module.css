@@ -148,3 +148,10 @@
 .readerTasks li{counter-increment:practice;position:relative;margin:10px 0;padding:14px 14px 14px 48px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--foreground);font-size:14px;line-height:1.75}
 .readerTasks li:before{content:counter(practice);position:absolute;left:14px;top:14px;display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#1d3934;color:#8ad4aa;font:11px var(--font-family-monospace)}
 @media(max-width:760px){.readerVisual{padding-top:20px}.readerVisual h2{font-size:24px}.readerVisual img{max-height:280px}.readerVisual figcaption{padding:11px 12px}.readerTasks li{font-size:13px;padding:12px 12px 12px 44px}}
+
+.practiceCoach{margin:16px 0 4px;padding:16px 18px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--foreground)}
+.practiceCoach>b{display:block;font-size:12px;color:var(--primary);letter-spacing:.02em}
+.practiceCoach>p{margin:8px 0 10px;font-size:13px;line-height:1.75;color:var(--muted-foreground)}
+.practiceCoach details{border-top:1px solid var(--border);padding-top:10px}
+.practiceCoach summary{font-size:12px;font-weight:650;color:var(--foreground);cursor:pointer}
+.practiceCoach details p{font-size:12px;line-height:1.75;color:var(--muted-foreground);margin:9px 0 0}
