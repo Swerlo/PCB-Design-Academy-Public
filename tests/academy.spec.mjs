@@ -6,10 +6,11 @@ test("main learning flow, quiz, and local progress", async ({ page }) => {
 
   await page.locator("aside button").filter({ hasText: "Dersler" }).click();
   await page.getByText("PCB tasarımına giriş", { exact: true }).click();
-  const lesson = page.locator("article").filter({ hasText: "Hızlı kontrol" });
+  const lesson = page.locator(".lessonReader");
   await expect(lesson).toBeVisible();
+  await expect(lesson.getByRole("heading", { name: "Mini sınav" })).toBeVisible();
   await lesson.locator("button").filter({ hasText: /^A ·/ }).click();
-  await expect(lesson.getByText("Doğru cevap.", { exact: true })).toBeVisible();
+  await expect(lesson.locator(".quizFeedback")).toContainText("Doğru cevap.");
 
   await page.getByRole("button", { name: /Dersi tamamlandı olarak işaretle/ }).click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("pcb-academy-done") || "[]"))).toContain("01");
