@@ -77,9 +77,9 @@ Bu yaklaşık hesap, kontrol döngüsü, ESR/ESL, DC bias ve PCB parasitiklerini
 
 TPS54202 veri sayfası, düşük ESR'li seramik COUT kullanıldığında faz marjını iyileştirmek için üst feedback direncine paralel CFF kullanılabileceğini belirtir. Üretici Denklem 16:
 
-[
+\[
 C_{FF}=\frac{1}{2\pi f_O R_{TOP}}
-]
+\]
 
 33 µF efektif COUT hedefinde Denklem 14 yaklaşık fO=36.3 kHz verir. RTOP=100 kΩ ile CFF hesabı yaklaşık 44 pF çıkar. **47–56 pF C0G** başlangıç adayıdır; TI'nin 3.3 V referans tablosunda 56 pF yer alır. Ancak gerçek değer, seçilecek kondansatörün efektif kapasitesi/ESR'si ve gerçek PCB parazitleriyle birlikte kontrol edilmelidir. Bu değer henüz kesin BOM kararı değildir; loop-stability analizi ve prototip ölçümü olmadan dondurulmaz.
 
