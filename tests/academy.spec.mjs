@@ -24,19 +24,18 @@ test("labs, capstone, and searchable glossary open", async ({ page }) => {
   await page.goto("/");
   await page.locator("aside button").filter({ hasText: "Laboratuvar" }).click();
   const labGoals = [
-    "LED/buton devresini şematikten iki katmanlı karta taşı.",
-    "Switching regülatörün sıcak akım döngüsünü küçült.",
-    "Sinyal katmanlarına kesintisiz referans tanımla.",
-    "Gerçek stack-up ile kontrollü empedans ön hesabı yap.",
-    "Empedans ve skew kurallarını uygula.",
-    "Besleme pinindeki yüksek frekans akım döngüsünü küçült.",
-    "Terminasyon, bias ve ESD koruma tasarla.",
-    "Konnektör girişinde transient ve filtreleme yaklaşımı kur.",
-    "Kalibrasyonla temel yansıma/iletim ölçümünü planla.",
-    "Pigtail ve 360° ekran sonlandırmayı karşılaştır.",
-    "Revizyon kontrollü release paketi oluştur.",
-  ];
-  for (let i = 0; i < 11; i++) {
+    "5 V buton kontrollü LED devresini sıfırdan şematikten iki katmanlı karta taşı.",
+    "Tam MPN için sembol pinlerini, footprint pad'lerini ve üretici land pattern'ini eşleştir.",
+    "Fonksiyonel bloklardan okunabilir şematik oluştur ve ERC uyarılarını değerlendir.",
+    "Kartı mekanik kısıtlar, kritik akım döngüleri ve dönüş yollarıyla yerleştirip yönlendir.",
+    "Gerber, NC Drill, BOM ve centroid dosyalarını aynı revizyonda tutarlı paketle.",
+    "Gerçek üretici stack-up verisiyle 50 Ω hat için ön tasarım hesabı yap.",
+    "İletim hattı yansımasını hesapla ve tekrarlanabilir S-parametre ölçüm planı hazırla.",
+    "PDN hedef empedansını hesapla; regülatör ve decoupling yerleşimini incele.",
+    "PCB-konnektör-kablo-şasi boyunca EMC risklerini değerlendir.",
+    "Datasheet tabanlı RF alıcı kazanç/gürültü bütçesi çıkar ve PA risklerini gözden geçir.",
+    "Prototipi güvenli biçimde ilk kez enerjilendirip gereksinim kanıtlarını kaydet.",
+  ];  for (let i = 0; i < 11; i++) {
     const label = "LAB " + String(i + 1).padStart(2, "0");
     await page.getByRole("button", { name: new RegExp(label) }).click();
     await expect(page.getByRole("heading", { name: "Uygulama adımları" })).toBeVisible();
